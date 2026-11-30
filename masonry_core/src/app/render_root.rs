@@ -1146,12 +1146,6 @@ impl RenderRoot {
     pub fn needs_rewrite_passes(&self) -> bool {
         self.root_state().needs_rewrite_passes() || self.global_state.needs_rewrite_passes()
     }
-
-    // TODO - Remove?
-    #[doc(hidden)]
-    pub fn emit_signal(&mut self, signal: RenderRootSignal) {
-        self.global_state.emit_signal(signal);
-    }
 }
 
 // --- MARK: PROPERTY STACK EDITS
