@@ -6,17 +6,17 @@ use std::fmt::Debug;
 use std::sync::Arc;
 
 use masonry::core::{ErasedAction, WidgetId};
-use masonry::peniko::Blob;
-use masonry_winit::app::{
+use masonry::peniko::{Blob, Color};
+use masonry_winit::{
     AppDriver, DriverCtx, MasonryAppParams, MasonryUserEvent, NewWindow, WindowId,
 };
 
+use crate::ViewCtx;
 use crate::core::{
     DynMessage, MessageCtx, MessageResult, ProxyError, RawProxy, SendMessage, View, ViewId,
     ViewPathTracker,
 };
 use crate::window_view::{WindowView, WindowViewState};
-use crate::{Color, ViewCtx};
 
 /// The composition root of Xilem's Masonry backend.
 ///

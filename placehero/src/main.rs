@@ -3,7 +3,7 @@
 
 //! The boilerplate run function for desktop platforms
 
-use xilem::EventLoop;
+use xilem::masonry_winit::EventLoop;
 use xilem::winit::error::EventLoopError;
 
 fn main() -> Result<(), EventLoopError> {

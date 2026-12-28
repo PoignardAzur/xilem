@@ -6,11 +6,13 @@
 use std::sync::Arc;
 
 use masonry::layout::AsUnit;
+use masonry_winit::{EventLoop, WindowId};
 use tokio::runtime::Runtime as TokioRuntime;
 use winit::error::EventLoopError;
-use xilem::style::Style;
-use xilem::view::*;
-use xilem::{Color, EventLoop, WindowId, WindowView, Xilem};
+use xilem::Style;
+use xilem::peniko::Color;
+use xilem::views::*;
+use xilem::{WindowView, Xilem};
 
 #[derive(Debug, Clone)]
 struct AppState {

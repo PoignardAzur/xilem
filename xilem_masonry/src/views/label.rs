@@ -7,7 +7,8 @@ use masonry::parley::{FontFamily, FontFamilyName, GenericFamily, LineHeight};
 use masonry::widgets;
 
 use crate::core::{MessageCtx, MessageResult, Mut, View, ViewMarker};
-use crate::{Pod, TextAlign, ViewCtx, WidgetView};
+use crate::{Pod, ViewCtx, WidgetView};
+use masonry::parley::Alignment as TextAlign;
 
 /// A non-interactive text element.
 /// # Example
@@ -15,8 +16,8 @@ use crate::{Pod, TextAlign, ViewCtx, WidgetView};
 /// ```
 /// # use xilem_masonry as xilem;
 /// use xilem::masonry::palette;
-/// use xilem::view::label;
-/// use xilem::style::Style as _;
+/// use xilem::views::label;
+/// use xilem::Style as _;
 /// use xilem::masonry::parley::Alignment as TextAlign;
 /// use xilem::masonry::parley::style::FontWeight;
 /// use xilem::masonry::parley::fontique;

@@ -4,15 +4,16 @@
 //! An example showcasing the capabilities of the Portal widget.
 
 use masonry::layout::AsUnit;
+use masonry_winit::EventLoop;
 use winit::error::EventLoopError;
+use xilem::Style;
 use xilem::peniko::color::AlphaColor;
-use xilem::style::Style;
-use xilem::view::{
+use xilem::views::{
     CrossAxisAlignment, GridExt, GridParams, GridTrackSize, MainAxisAlignment, flex_col, flex_row,
     grid, label, portal, repeat_tracks, sized_box, text_button,
 };
-use xilem::{EventLoop, WidgetView, WindowOptions, Xilem};
-use xilem_core::one_of::Either;
+use xilem::{WidgetView, WindowOptions, Xilem};
+use xilem_core::views::one_of::Either;
 
 #[derive(Debug, Clone, Copy, Default)]
 /// The layout mode we use.

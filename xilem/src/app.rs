@@ -8,7 +8,7 @@ use imaging_vello::VelloRenderer;
 use masonry::core::DefaultProperties;
 use masonry::peniko::{Blob, Color};
 use masonry::theme::{BACKGROUND_COLOR, default_property_set};
-use masonry_winit::app::{
+use masonry_winit::{
     DriverCtx, EventLoopBuilder, MasonryAppParams, MasonryUserEvent, NewWindow, WindowId,
 };
 use tokio::runtime::Runtime as TokioRuntime;
@@ -161,7 +161,7 @@ where
         let (driver, windows, params) =
             self.into_driver_and_windows(move |event| proxy.send_event(event).map_err(|err| err.0));
 
-        masonry_winit::app::run_with::<VelloRenderer, _>(
+        masonry_winit::run_with::<VelloRenderer, _>(
             params,
             event_loop,
             windows,

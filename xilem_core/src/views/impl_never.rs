@@ -1,7 +1,7 @@
 // Copyright 2026 the Xilem Authors
 // SPDX-License-Identifier: Apache-2.0
 
-use crate::one_of::PhantomElementCtx;
+use crate::views::one_of::PhantomElementCtx;
 use crate::{MessageCtx, Mut, View, ViewElement, ViewMarker};
 
 impl ViewMarker for ! {}

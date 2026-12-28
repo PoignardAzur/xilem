@@ -5,7 +5,7 @@
 //!
 //! This is an integration test so that it can use the infrastructure in [`common`].
 
-use crate::one_of::{OneOf, OneOf2, OneOfCtx, PhantomElementCtx};
+use crate::views::one_of::{OneOf, OneOf2, OneOfCtx, PhantomElementCtx};
 use crate::{DynMessage, MessageResult, Mut, View, ViewId};
 
 use crate::testing::*;

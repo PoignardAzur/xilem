@@ -9,7 +9,8 @@
 use alloc::vec::Vec;
 
 use crate::testing::*;
-use crate::{MessageCtx, MessageResult, Mut, OrphanView, View, ViewPathTracker};
+use crate::views::OrphanView;
+use crate::{MessageCtx, MessageResult, Mut, View, ViewPathTracker};
 
 /// Simple string view that increments its "generation", when it has changed.
 /// This is more for documentation purposes then an actual test

@@ -13,14 +13,15 @@ use masonry::layout::{AsUnit, Dim};
 use masonry::peniko::Color;
 use masonry::properties::types::CrossAxisAlignment;
 use masonry::properties::{ThumbColor, ThumbRadius, TrackColor};
+use masonry_winit::EventLoop;
 use winit::dpi::LogicalSize;
 use winit::error::EventLoopError;
-use xilem::style::Style;
-use xilem::view::{
+use xilem::Style;
+use xilem::views::{
     FlexExt, FlexSpacer, MainAxisAlignment, canvas, checkbox, flex, flex_col, flex_row, label,
     slider, text_button,
 };
-use xilem::{EventLoop, WidgetView, WindowOptions, Xilem};
+use xilem::{WidgetView, WindowOptions, Xilem};
 
 // --- Application State ---
 /// Represents the state of our color picker application.

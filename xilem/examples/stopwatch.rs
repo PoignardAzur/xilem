@@ -10,15 +10,15 @@ use std::time::{Duration, SystemTime};
 use masonry::dpi::LogicalSize;
 use masonry::layout::AsUnit;
 use masonry::properties::types::{CrossAxisAlignment, MainAxisAlignment};
-use masonry_winit::app::{EventLoop, EventLoopBuilder};
+use masonry_winit::{EventLoop, EventLoopBuilder};
 use tokio::time;
 use tracing::warn;
 use usvg::Tree;
 use winit::error::EventLoopError;
-use xilem::core::fork;
-use xilem::core::one_of::Either;
-use xilem::style::Style;
-use xilem::view::{FlexSequence, FlexSpacer, flex_col, flex_row, label, svg, task, text_button};
+use xilem::Style;
+use xilem::core::views::fork;
+use xilem::core::views::one_of::Either;
+use xilem::views::{FlexSequence, FlexSpacer, flex_col, flex_row, label, svg, task, text_button};
 use xilem::{WidgetView, WindowOptions, Xilem};
 
 const STOPWATCH_SVG: &str = r#"

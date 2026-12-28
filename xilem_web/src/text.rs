@@ -3,7 +3,8 @@
 
 use wasm_bindgen::JsCast;
 
-use crate::core::{MessageCtx, MessageResult, Mut, OrphanView};
+use crate::core::views::OrphanView;
+use crate::core::{MessageCtx, MessageResult, Mut};
 use crate::{Pod, PodFlags, ViewCtx};
 
 // strings -> text nodes

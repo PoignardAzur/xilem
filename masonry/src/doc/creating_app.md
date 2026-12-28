@@ -51,7 +51,7 @@ fn main() {
 
     // ...
 
-    masonry_winit::app::run(
+    masonry_winit::run(
         // ...
         main_widget,
         // ...
@@ -63,7 +63,7 @@ fn main() {
 First we create our initial widget hierarchy.
 We're trying to build a simple to-do list app, so our root widget is a scrollable area ([`Portal`]) with a vertical list ([`Flex`]), whose first row is a horizontal list (`Flex` again) containing a text field ([`TextInput`]) and an "Add task" button ([`Button`]).
 
-At the end of the main function, we pass the root widget to the `masonry_winit::app::run` function.
+At the end of the main function, we pass the root widget to the `masonry_winit::run` function.
 That function starts the main event loop, which runs until the user closes the window.
 During the course of the event loop, the widget tree will be displayed, and updated as the user interacts with the app.
 
@@ -89,7 +89,7 @@ We create a `Driver` struct to store a very simple app's state, and we implement
 use masonry::core::{Action, WidgetId};
 use masonry::widgets::Label;
 # use masonry::widgets::{Button, Flex, Portal, TextInput};
-use masonry_winit::app::{AppDriver, DriverCtx};
+use masonry_winit::{AppDriver, DriverCtx};
 
 struct Driver {
     next_task: String,
@@ -139,7 +139,7 @@ It's set up to automatically propagate update flags and update internal state wh
 
 We use [`Flex::add_fixed()`][add_fixed] to add a new `Label` with the text of our new task to our list.
 
-In our main function, we create a `Driver` and pass it to `masonry_winit::app::run`:
+In our main function, we create a `Driver` and pass it to `masonry_winit::run`:
 
 ```rust,ignore
     // ...
@@ -150,7 +150,7 @@ In our main function, we create a `Driver` and pass it to `masonry_winit::app::r
 
     // ...
 
-    masonry_winit::app::run(
+    masonry_winit::run(
         // ...
         main_widget,
         driver,
@@ -171,8 +171,8 @@ The last step is to create our Winit window and start our main loop.
         .with_resizable(true)
         .with_min_inner_size(LogicalSize::new(400.0, 400.0));
 
-    masonry_winit::app::run(
-        masonry_winit::app::EventLoop::with_user_event(),
+    masonry_winit::run(
+        masonry_winit::EventLoop::with_user_event(),
         window_attributes,
         main_widget,
         driver,
@@ -200,7 +200,7 @@ fn main() {
 
     use masonry::core::{ErasedAction, WidgetId};
     use masonry::widgets::Label;
-    use masonry_winit::app::{AppDriver, DriverCtx};
+    use masonry_winit::{AppDriver, DriverCtx};
 
     struct Driver {
         next_task: String,
@@ -244,8 +244,8 @@ fn main() {
 
     # return;
 
-    masonry_winit::app::run(
-        masonry_winit::app::EventLoop::with_user_event(),
+    masonry_winit::run(
+        masonry_winit::EventLoop::with_user_event(),
         window_attributes,
         main_widget,
         driver,

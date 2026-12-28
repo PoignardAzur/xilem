@@ -6,8 +6,8 @@ use xilem::WidgetView;
 use xilem::masonry::layout::AsUnit;
 use xilem::masonry::util::debug_panic;
 use xilem::palette::css;
-use xilem::style::{Padding, Style};
-use xilem::view::{CrossAxisAlignment, FlexExt, flex_col, flex_row, label, portal, sized_box};
+use xilem::views::{CrossAxisAlignment, FlexExt, flex_col, flex_row, label, portal, sized_box};
+use xilem::{Padding, Style};
 
 use crate::Placehero;
 use crate::actions::Navigation;

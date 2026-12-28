@@ -10,7 +10,7 @@
 //! after a callback has been performed in
 //! `after_build`, `after_rebuild` or `before_teardown`.
 
-use xilem_web::core::one_of::Either;
+use xilem_web::core::views::one_of::Either;
 use xilem_web::elements::html;
 use xilem_web::interfaces::Element;
 use xilem_web::{App, DomView, document_body};

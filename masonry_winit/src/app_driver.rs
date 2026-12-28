@@ -7,7 +7,7 @@ use masonry_core::app::RenderRoot;
 use masonry_core::core::{ErasedAction, TextEvent, WidgetId};
 use winit::event_loop::ActiveEventLoop;
 
-use crate::app::MasonryAppInner;
+use crate::MasonryAppInner;
 use crate::window::{NewWindow, Window, WindowId};
 
 /// Context for the [`AppDriver`] trait.
@@ -55,7 +55,7 @@ pub enum WgpuLimits {
 
 /// A trait for defining how your app interacts with the Masonry widget tree.
 ///
-/// When launching your app with [`crate::app::run`], you need to provide
+/// When launching your app with [`crate::run`], you need to provide
 /// a type that implements this trait.
 #[expect(unused_variables, reason = "Default impls doesn't use arguments")]
 pub trait AppDriver {
@@ -75,7 +75,7 @@ pub trait AppDriver {
     ///
     /// This is called when the winit event loop gets a [`MasonryUserEvent::AsyncAction`] event.
     ///
-    /// [`MasonryUserEvent::AsyncAction`]: crate::app::MasonryUserEvent::AsyncAction
+    /// [`MasonryUserEvent::AsyncAction`]: crate::MasonryUserEvent::AsyncAction
     fn on_async_action(
         &mut self,
         window_id: WindowId,

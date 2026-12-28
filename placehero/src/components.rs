@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 use megalodon::entities::Status;
+use xilem::Style;
 use xilem::masonry::layout::AsUnit;
-use xilem::style::Style;
-use xilem::view::{
+use xilem::parley::Alignment as TextAlign;
+use xilem::parley::style::FontWeight;
+use xilem::views::{
     CrossAxisAlignment, FlexExt, FlexSequence, FlexSpacer, MainAxisAlignment, flex_col, flex_row,
     inline_prose, label, prose, text_button,
 };
-use xilem::{FontWeight, TextAlign};
 
 use crate::actions::Navigation;
 use crate::{Avatars, status_html_to_plaintext};

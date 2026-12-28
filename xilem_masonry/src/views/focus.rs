@@ -4,10 +4,10 @@
 //! Modifiers for driving widget [text focus] from app code.
 //!
 //! Views backing
-//! - [`Style::focus_on_appear`](crate::style::Style::focus_on_appear): a sticky policy.
+//! - [`Style::focus_on_appear`](crate::Style::focus_on_appear): a sticky policy.
 //!   focus the control each time it becomes visible (when it is created or un-stashed).
 //!   This is useful for Search bars or dialogs which capture the keyboard directly after appearing.
-//! - [`Style::focus`](crate::style::Style::focus): an imperative, edge-triggered command.
+//! - [`Style::focus`](crate::Style::focus): an imperative, edge-triggered command.
 //!   focus on the rising edge of a `bool`, the falling edge is ignored.
 //!
 //! [text focus]: masonry::doc::internals_02_masonry_concepts#text-focus
@@ -38,7 +38,7 @@ pub(crate) fn focused<V, State, Action>(child: V, focused: bool) -> Focused<V, S
     }
 }
 
-/// The view for [`Style::focus_on_appear`](crate::style::Style::focus_on_appear).
+/// The view for [`Style::focus_on_appear`](crate::Style::focus_on_appear).
 pub struct FocusOnAppear<V, State, Action> {
     child: V,
     on_appear: bool,
@@ -101,7 +101,7 @@ where
     }
 }
 
-/// The view for [`Style::focus`](crate::style::Style::focus).
+/// The view for [`Style::focus`](crate::Style::focus).
 pub struct Focused<V, State, Action> {
     child: V,
     focused: bool,

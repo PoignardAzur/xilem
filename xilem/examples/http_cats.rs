@@ -10,18 +10,20 @@ use std::sync::Arc;
 
 use masonry::layout::{AsUnit, Length, UnitPoint};
 use masonry::properties::{LineBreaking, Padding};
+use masonry_winit::{EventLoop, EventLoopBuilder};
 use tokio::sync::mpsc::UnboundedSender;
 use winit::dpi::LogicalSize;
 use winit::error::EventLoopError;
-use xilem::core::fork;
-use xilem::core::one_of::OneOf3;
+use xilem::Style as _;
+use xilem::core::views::fork;
+use xilem::core::views::one_of::OneOf3;
+use xilem::parley::Alignment as TextAlign;
 use xilem::peniko::{Blob, ImageAlphaType, ImageData, ImageFormat};
-use xilem::style::Style as _;
-use xilem::view::{
+use xilem::views::{
     FlexExt, FlexSpacer, ZStackExt, flex_col, flex_row, image, inline_prose, portal, prose,
     sized_box, spinner, split, text_button, worker, zstack,
 };
-use xilem::{EventLoop, EventLoopBuilder, TextAlign, WidgetView, WindowOptions, Xilem, palette};
+use xilem::{WidgetView, WindowOptions, Xilem, palette};
 
 /// The main state of the application.
 struct HttpCats {
@@ -211,7 +213,7 @@ impl Status {
             FlexSpacer::Fixed(10.px()),
             image.flex(1.),
         ))
-        .main_axis_alignment(xilem::view::MainAxisAlignment::Start)
+        .main_axis_alignment(xilem::views::MainAxisAlignment::Start)
     }
 }
 

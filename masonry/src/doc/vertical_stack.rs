@@ -103,7 +103,7 @@ impl Widget for VerticalStack {
 
         let auto_length = len_req.into();
         let context_size = LayoutSize::maybe(axis.cross(), cross_length);
-        
+
         let mut length = Length::ZERO;
         for child in &mut self.children {
             let child_length = ctx.compute_length(child, auto_length, context_size, axis, cross_length);

@@ -24,7 +24,7 @@ use crate::{Pod, ViewCtx, WidgetView};
 /// # Example
 /// ```
 /// # use xilem_masonry as xilem;
-/// use xilem::view::{
+/// use xilem::views::{
 ///     text_button, flex_col, indexed_stack, label
 /// };
 ///

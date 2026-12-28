@@ -9,7 +9,9 @@ use masonry::properties::{ContentColor, LineBreaking};
 use masonry::widgets;
 
 use crate::core::{MessageCtx, MessageResult, Mut, View, ViewMarker};
-use crate::{Color, Pod, TextAlign, ViewCtx, WidgetView};
+use crate::{Pod, ViewCtx, WidgetView};
+use masonry::parley::Alignment as TextAlign;
+use masonry::peniko::Color;
 
 /// A view which displays selectable text.
 pub fn prose<State: 'static, Action: 'static>(content: impl Into<ArcStr>) -> Prose<State, Action> {

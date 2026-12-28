@@ -267,9 +267,9 @@ impl Widget for Prose {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::TextAlign;
     use crate::core::PropertySet;
     use crate::layout::AsUnit;
+    use crate::parley::Alignment as TextAlign;
     use crate::parley::StyleProperty;
     use crate::properties::Gap;
     use crate::properties::types::CrossAxisAlignment;

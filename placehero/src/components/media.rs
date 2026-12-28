@@ -8,10 +8,11 @@ use std::{
 
 use megalodon::entities::{Attachment, attachment::AttachmentType};
 use xilem::{
-    Blob, ImageFormat, WidgetView,
-    core::one_of::{OneOf, OneOf4},
+    WidgetView,
+    core::views::one_of::{OneOf, OneOf4},
     masonry::peniko::{ImageAlphaType, ImageData},
-    view::{ObjectFit, flex_col, image, prose},
+    peniko::{Blob, ImageFormat},
+    views::{ObjectFit, flex_col, image, prose},
 };
 
 use crate::actions::Navigation;

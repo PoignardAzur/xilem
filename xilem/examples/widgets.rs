@@ -5,15 +5,16 @@
 
 use masonry::dpi::LogicalSize;
 use masonry::layout::{AsUnit, Length};
-use masonry_winit::app::{EventLoop, EventLoopBuilder};
+use masonry_winit::{EventLoop, EventLoopBuilder};
 use winit::error::EventLoopError;
-use xilem::style::Style as _;
-use xilem::view::{
+use xilem::Style as _;
+use xilem::peniko::Color;
+use xilem::views::{
     CrossAxisAlignment, FlexSpacer, MainAxisAlignment, checkbox, collapse_panel, divider_h,
     flex_col, flex_row, indexed_stack, label, progress_bar, sized_box, text_button, text_input,
 };
-use xilem::{Color, WidgetView, WindowOptions, Xilem};
-use xilem_core::lens;
+use xilem::{WidgetView, WindowOptions, Xilem};
+use xilem_core::views::lens;
 
 const SPACER_WIDTH: Length = Length::const_px(10.);
 

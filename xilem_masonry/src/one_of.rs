@@ -14,7 +14,7 @@ use masonry::kurbo::{Axis, Point, Size};
 use masonry::layout::{LenReq, Length};
 
 use crate::core::Mut;
-use crate::core::one_of::OneOf;
+use crate::core::views::one_of::{OneOf, OneOfCtx, PhantomElementCtx};
 use crate::{Pod, ViewCtx};
 
 impl<
@@ -27,18 +27,7 @@ impl<
     G: Widget + FromDynWidget + ?Sized,
     H: Widget + FromDynWidget + ?Sized,
     I: Widget + FromDynWidget + ?Sized,
->
-    crate::core::one_of::OneOfCtx<
-        Pod<A>,
-        Pod<B>,
-        Pod<C>,
-        Pod<D>,
-        Pod<E>,
-        Pod<F>,
-        Pod<G>,
-        Pod<H>,
-        Pod<I>,
-    > for ViewCtx
+> OneOfCtx<Pod<A>, Pod<B>, Pod<C>, Pod<D>, Pod<E>, Pod<F>, Pod<G>, Pod<H>, Pod<I>> for ViewCtx
 {
     type OneOfElement = Pod<OneOfWidget<A, B, C, D, E, F, G, H, I>>;
 
@@ -170,14 +159,11 @@ impl<
     }
 }
 
-impl crate::core::one_of::PhantomElementCtx for ViewCtx {
+impl PhantomElementCtx for ViewCtx {
     type PhantomElement = Pod<dyn Widget>;
 }
 
-#[expect(
-    unnameable_types,
-    reason = "Implementation detail, public because of trait visibility rules"
-)]
+#[doc(hidden)]
 pub enum OneOfWidget<
     A: Widget + ?Sized,
     B: Widget + ?Sized,

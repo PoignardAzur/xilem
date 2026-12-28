@@ -348,7 +348,7 @@ impl RenderRoot {
     ///
     /// Note that this doesn't create a window or start an event loop.
     /// The `masonry` crate doesn't provide a way to do that:
-    /// look for `masonry_winit::app::run` instead.
+    /// look for `masonry_winit::run` instead.
     pub fn new(
         root_widget: NewWidget<impl Widget + ?Sized>,
         signal_sink: impl FnMut(RenderRootSignal) + 'static,

@@ -7,14 +7,16 @@ use masonry::core::{PropertyStack, Selector};
 use masonry::layout::{AsUnit, Length};
 use masonry::properties::types::{CrossAxisAlignment, MainAxisAlignment};
 use masonry::theme::default_property_set;
+use masonry_winit::{EventLoop, EventLoopBuilder};
 use winit::dpi::LogicalSize;
 use winit::error::EventLoopError;
-use xilem::style::{BorderColor, Style};
-use xilem::view::{
+use xilem::peniko::Color;
+use xilem::views::{
     FlexSequence, FlexSpacer, GridExt, GridParams, GridSequence, GridTrackSize, button, flex_row,
     grid, label, repeat_tracks, text_button,
 };
-use xilem::{Color, EventLoop, EventLoopBuilder, WidgetView, WindowOptions, Xilem, palette};
+use xilem::{BorderColor, Style};
+use xilem::{WidgetView, WindowOptions, Xilem, palette};
 
 #[derive(Copy, Clone)]
 enum MathOperator {

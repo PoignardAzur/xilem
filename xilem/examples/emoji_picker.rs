@@ -4,16 +4,17 @@
 //! A simple emoji picker.
 
 use masonry::layout::{AsUnit, Dim};
+use masonry_winit::{EventLoop, EventLoopBuilder};
 use winit::error::EventLoopError;
+use xilem::Style;
 use xilem::core::View;
-use xilem::style::Style;
-use xilem::view::{
+use xilem::parley::Alignment as TextAlign;
+use xilem::peniko::Color;
+use xilem::views::{
     FlexExt, FlexSpacer, GridTrackSize, MainAxisAlignment, button, flex_col, flex_row, grid, label,
     prose, repeat_tracks, text_button,
 };
-use xilem::{
-    Color, EventLoop, EventLoopBuilder, TextAlign, WidgetView, WindowOptions, Xilem, palette,
-};
+use xilem::{WidgetView, WindowOptions, Xilem, palette};
 
 fn app_logic(data: &mut EmojiPagination) -> impl WidgetView<EmojiPagination> + use<> {
     flex_col((

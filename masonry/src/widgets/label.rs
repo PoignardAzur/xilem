@@ -18,11 +18,12 @@ use crate::core::{
 use crate::imaging::Painter;
 use crate::kurbo::{Affine, Axis, Point, Size};
 use crate::layout::{AsUnit, LenReq, Length};
+use crate::parley::{Alignment as TextAlign, AlignmentOptions as TextAlignOptions};
 use crate::parley::{FontContext, Layout, LayoutContext, YieldData};
 use crate::properties::{ContentColor, LineBreaking};
+use crate::theme;
 use crate::theme::default_text_styles;
 use crate::util::debug_panic;
-use crate::{TextAlign, TextAlignOptions, theme};
 
 /// A widget displaying non-interactive text.
 ///

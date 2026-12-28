@@ -9,8 +9,10 @@ use masonry::properties::{CaretColor, ContentColor, PlaceholderColor, SelectionC
 use masonry::widgets::{self, TextAction};
 
 use crate::core::{MessageCtx, MessageResult, Mut, View, ViewMarker};
-use crate::view::Prop;
-use crate::{InsertNewline, Pod, TextAlign, ViewCtx, WidgetView as _};
+use crate::views::Prop;
+use crate::{Pod, ViewCtx, WidgetView as _};
+use masonry::parley::Alignment as TextAlign;
+use masonry::widgets::InsertNewline;
 
 // FIXME - A major problem of the current approach (always setting the text_input contents)
 // is that if the user forgets to hook up the modify the state's contents in the callback,
@@ -41,7 +43,7 @@ type Callback<State, Action> = Box<dyn Fn(&mut State, String) -> Action + Send +
 ///
 /// ```
 /// # use xilem_masonry as xilem;
-/// # use xilem::view::text_input;
+/// # use xilem::views::text_input;
 /// # use xilem::WidgetView;
 ///
 /// struct State {
@@ -59,7 +61,7 @@ type Callback<State, Action> = Box<dyn Fn(&mut State, String) -> Action + Send +
 ///
 /// ```
 /// # use xilem_masonry as xilem;
-/// use xilem::view::text_input;
+/// use xilem::views::text_input;
 /// use xilem::masonry::widgets::InsertNewline;
 /// # use xilem::WidgetView;
 ///

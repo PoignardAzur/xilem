@@ -6,19 +6,22 @@
 use std::time::Duration;
 
 use masonry::layout::{AsUnit, Dim, Length};
+use masonry_winit::{EventLoop, EventLoopBuilder};
 use winit::error::EventLoopError;
-use xilem::core::{Resource, fork, provides, run_once, with_context, without_elements};
+use xilem::Style as _;
+use xilem::core::view_sequences::without_elements;
+use xilem::core::views::{fork, run_once};
+use xilem::core::{Resource, provides, with_context};
 use xilem::kurbo::{Axis, Size};
-use xilem::style::Style as _;
+use xilem::masonry::widgets::InsertNewline;
+use xilem::parley::Alignment as TextAlign;
+use xilem::parley::style::FontWeight;
 use xilem::tokio::time;
-use xilem::view::{
+use xilem::views::{
     FlexExt as _, FlexSpacer, MainAxisAlignment, PointerButton, button_any_pointer, checkbox, flex,
     flex_col, flex_row, label, prose, resize_observer, task, text_button, text_input,
 };
-use xilem::{
-    AnyWidgetView, EventLoop, EventLoopBuilder, FontWeight, InsertNewline, TextAlign, WidgetView,
-    WindowOptions, Xilem, palette,
-};
+use xilem::{AnyWidgetView, WidgetView, WindowOptions, Xilem, palette};
 
 const LOREM: &str = r"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi cursus mi sed euismod euismod. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nullam placerat efficitur tellus at semper. Morbi ac risus magna. Donec ut cursus ex. Etiam quis posuere tellus. Mauris posuere dui et turpis mollis, vitae luctus tellus consectetur. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur eu facilisis nisl.
 

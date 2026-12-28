@@ -3,17 +3,19 @@
 
 //! A to-do-list app, loosely inspired by todomvc.
 
+use masonry_winit::{EventLoop, EventLoopBuilder};
+use xilem::Style as _;
 use xilem::kurbo::Axis;
 use xilem::masonry::layout::{AsUnit, Length};
 use xilem::masonry::theme::{DEFAULT_GAP, ZYNC_800};
 use xilem::masonry::widgets::DashFit;
-use xilem::style::Style as _;
-use xilem::view::{
+use xilem::masonry::widgets::InsertNewline;
+use xilem::views::{
     FlexExt, FlexSpacer, MainAxisAlignment, button, checkbox, divider, divider_h, flex_col,
     flex_row, label, text_button, text_input,
 };
 use xilem::winit::error::EventLoopError;
-use xilem::{EventLoop, EventLoopBuilder, InsertNewline, WidgetView, WindowOptions, Xilem};
+use xilem::{WidgetView, WindowOptions, Xilem};
 
 struct Task {
     description: String,

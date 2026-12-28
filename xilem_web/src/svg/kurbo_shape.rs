@@ -5,7 +5,8 @@
 
 use peniko::kurbo::{BezPath, Circle, Line, Rect};
 
-use crate::core::{MessageCtx, MessageResult, Mut, OrphanView};
+use crate::core::views::OrphanView;
+use crate::core::{MessageCtx, MessageResult, Mut};
 use crate::modifiers::{Attributes, WithModifier};
 use crate::{FromWithContext, Pod, SVG_NS, ViewCtx};
 

@@ -5,10 +5,10 @@
 
 use std::hint::black_box;
 
+use xilem::Style as _;
 use xilem::WidgetView;
 use xilem::masonry::layout::AsUnit;
-use xilem::style::Style as _;
-use xilem::view::prose;
+use xilem::views::prose;
 
 #[cfg(compile_stress_test)]
 fn prop_stack() -> impl WidgetView<()> + use<> {

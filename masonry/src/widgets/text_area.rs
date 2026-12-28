@@ -18,12 +18,13 @@ use crate::core::{
 use crate::imaging::Painter;
 use crate::kurbo::{Affine, Axis, Point, Rect, Size};
 use crate::layout::{AsUnit, LenReq, Length};
+use crate::parley::Alignment as TextAlign;
 use crate::parley::PlainEditor;
 use crate::parley::editing::{Generation, SplitString};
 use crate::properties::{CaretColor, ContentColor, SelectionColor};
+use crate::theme;
 use crate::theme::default_text_styles;
 use crate::util::{Duration, Instant, bounding_box_to_rect, debug_panic};
-use crate::{TextAlign, theme};
 
 /// The time for half of a cursor blink cycle.
 const CURSOR_BLINK_INTERVAL: Duration = Duration::from_millis(500);

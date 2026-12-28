@@ -13,7 +13,7 @@ use crate::{Pod, ViewCtx, WidgetView};
 /// to the element of the child (`V`) [`WidgetView`] when it [supports it](UsesProperty).
 ///
 /// It can be constructed by using [`WidgetView::prop`].
-/// This view can also be used to create syntax-sugar extension traits with more documentation, as seen in [`Style`](crate::style::Style).
+/// This view can also be used to create syntax-sugar extension traits with more documentation, as seen in [`Style`](crate::Style).
 pub struct Prop<P, V, State, Action> {
     pub(crate) property: P,
     pub(crate) child: V,

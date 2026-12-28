@@ -13,15 +13,15 @@ use imaging_vello::VelloRenderer;
 use masonry::layout::AsUnit;
 use masonry::properties::types::{CrossAxisAlignment, MainAxisAlignment};
 use masonry::theme::default_property_set;
-use masonry_winit::app::MasonryUserEvent;
+use masonry_winit::{EventLoop, MasonryUserEvent};
 use winit::application::ApplicationHandler;
 use winit::error::EventLoopError;
 use winit::event::ElementState;
 use winit::event_loop::ControlFlow;
 use winit::keyboard::{KeyCode, PhysicalKey};
-use xilem::style::Style;
-use xilem::view::{Label, button, flex_row, label, sized_box};
-use xilem::{EventLoop, WidgetView, WindowOptions, Xilem};
+use xilem::Style;
+use xilem::views::{Label, button, flex_row, label, sized_box};
+use xilem::{WidgetView, WindowOptions, Xilem};
 
 /// A component to make a bigger than usual button.
 fn big_button<F: Fn(&mut i32) + Send + Sync + 'static>(
@@ -47,7 +47,7 @@ fn app_logic(data: &mut i32) -> impl WidgetView<i32> + use<> {
 
 /// An application not managed by Xilem, but which wishes to embed Xilem.
 struct ExternalApp {
-    masonry_app: masonry_winit::app::MasonryApp,
+    masonry_app: masonry_winit::MasonryApp,
 }
 
 impl ApplicationHandler<MasonryUserEvent> for ExternalApp {
@@ -126,7 +126,7 @@ fn main() -> Result<(), EventLoopError> {
     let proxy = event_loop.create_proxy();
     let (driver, windows, params) =
         xilem.into_driver_and_windows(move |event| proxy.send_event(event).map_err(|err| err.0));
-    let masonry_app = masonry_winit::app::MasonryApp::new::<VelloRenderer, _>(
+    let masonry_app = masonry_winit::MasonryApp::new::<VelloRenderer, _>(
         params,
         event_loop.create_proxy(),
         event_loop.owned_display_handle(),

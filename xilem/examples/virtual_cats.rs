@@ -13,19 +13,21 @@ use std::time::Duration;
 use masonry::core::ArcStr;
 use masonry::layout::{AsUnit, Dim, UnitPoint};
 use masonry::properties::{LineBreaking, Padding};
+use masonry_winit::{EventLoop, EventLoopBuilder};
 use winit::dpi::LogicalSize;
 use winit::error::EventLoopError;
-use xilem::core::fork;
-use xilem::core::one_of::{OneOf, OneOf3};
+use xilem::Style as _;
+use xilem::core::views::fork;
+use xilem::core::views::one_of::{OneOf, OneOf3};
 use xilem::palette::css::{BLACK, WHITE};
+use xilem::parley::Alignment as TextAlign;
+use xilem::parley::style::FontWeight;
+use xilem::peniko::Color;
 use xilem::peniko::{Blob, ImageAlphaType, ImageData, ImageFormat};
-use xilem::style::Style as _;
-use xilem::view::{
+use xilem::views::{
     ObjectFit, ZStackExt, flex_col, image, label, prose, spinner, virtual_scroll, zstack,
 };
-use xilem::{
-    Color, EventLoop, EventLoopBuilder, FontWeight, TextAlign, WidgetView, WindowOptions, Xilem,
-};
+use xilem::{WidgetView, WindowOptions, Xilem};
 
 /// The main state of the application.
 struct VirtualCats {
@@ -64,7 +66,7 @@ impl VirtualCats {
             // N.B. If we wanted to batch requests, the lifecycle unfortunately gets a
             // lot more complicated currently.
             // Note that if this item scrolls offscreen, the ongoing load will be cancelled.
-            Some(xilem::view::task_raw(
+            Some(xilem::views::task_raw(
                 move |proxy, _| {
                     async move {
                         let url = format!("https://http.cat/{code}");
@@ -117,7 +119,7 @@ impl VirtualCats {
                     .weight(FontWeight::BOLD);
 
                 let view = flex_col((errorstring, emojicat))
-                    .cross_axis_alignment(xilem::view::CrossAxisAlignment::Start)
+                    .cross_axis_alignment(xilem::views::CrossAxisAlignment::Start)
                     .background_color(WHITE)
                     .padding(16.px())
                     .corner_radius(8.px());
